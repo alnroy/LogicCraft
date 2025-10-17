@@ -1,0 +1,270 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Virtual Lab - LogicCraft</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .imag{
+  height: auto;
+  margin-top: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px); /* move up */
+  }
+  100% {
+    transform: translateY(0px); /* move back */
+  }
+}
+.loader {
+  display: flex;
+  gap: 10px;
+}
+
+.loader span {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+.profile{
+            width: 30px;
+            height: auto;
+            margin-left: 00px;
+        }
+    </style>
+</head>
+<body>
+<!-- Spinner -->
+<div id="spinner" 
+     class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center bg-white z-50">
+  <div class="loader">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <h2 class="m-0 fw-bold">LogicCraft</h2>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+           <img src="{{ profile_picture_url }}" alt="Profile" class="rounded-circle" width="40" height="40">
+
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+            <div class="navbar-nav ms-auto">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'Project' %}" class="nav-link">Project</a>
+                <a href="{% url 'task' %}" class="nav-link">Tasks</a>
+                <a href="{% url 'certificates' %}" class="nav-link">Certificates</a>
+                <a href="{% url 'curriculum' %}" class="nav-link active">Curriculum</a>
+                <a href="{% url 'resetpass' %}" class="nav-link">Reset Password</a>
+                <a href="{% url 'profile_settings' %}" class="nav-link">Profile-Settings</a>
+                <a href="{% url 'logout' %}" class="btn btn-primary ms-3">Logout</a>
+                
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="py-5">
+    <div class="container">
+        <div class="row align-items-center wow fadeInUp">
+            <div class="col-lg-6">
+                <h1 class="mb-3">Welcome, {{ name }}</h1>
+                <p class="lead mb-4" style="color: white;">Your one-stop Virtual Lab for learning, building, and getting certified. Collaborate with experts and work on real-world projects.</p>
+                <a href="#projects" class="btn btn-primary me-2">Explore Projects</a>
+                <a href="#internships" class="btn btn-outline-primary">Join Internships</a>
+            </div>
+            <div class="col-lg-6 text-center imag">
+                <img src="{% static 'img/4 (2).png' %}" style="width: 300px; height: auto;" alt="Hero">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="bg-light py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-4 wow fadeInUp">
+            Academic Projects with Internships
+        </h2>
+
+        <!-- First row of cards -->
+        <div class="row g-3 mt-2" >
+            <div class="col-md-4 col-sm-6">
+                <a href="{% url 'projects_view' 'Python' %}"><div class="tech-card">
+                  <i class="fab fa-python"></i> Python (Django & Flask)
+                </div></a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'Flutter' %}"><div class="tech-card">
+                   <i class="fab fa-android"></i> Flutter
+                </div></a> 
+            </div>
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'Java' %}"><div class="tech-card">
+                  <i class="fab fa-java"></i> Java
+                </div></a> 
+            </div>
+        </div>
+
+        <!-- More cards (hidden by default) -->
+        <div id="moreTech" class="row g-3 mt-2">
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'PHP' %}"><div class="tech-card">
+                   <i class="fab fa-php"></i> PHP
+                </div></a> 
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="{% url 'projects_view' 'C' %}"><div class="tech-card">
+                   <i class="fas fa-code"></i> C
+                </div></a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="{% url 'projects_view' 'CPP' %}"><div class="tech-card">
+                   <i class="fas fa-code"></i> C++
+                </div></a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'C#' %}"> <div class="tech-card">
+                   <i class="fas fa-code"></i> C#
+                </div></a>
+            </div>
+        </div>
+
+        <!-- Button -->
+        <div class="text-center mt-3">
+            <button class="btn btn-outline-primary" id="showMoreBtn">Show More</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- Internships -->
+<section id="internships" class="py-5">
+    <div class="container wow fadeInUp">
+        <h2 class="section-title text-center mb-4">Internships with Certificates</h2>
+        <div class="card p-4">
+            <p>Gain hands-on experience with live projects, receive mentorship from industry professionals, and earn a verified certificate to showcase your skills.</p>
+            <ul>
+                <li>✔ Live Project Work</li>
+                <li>✔ 1-on-1 Mentorship</li>
+                <li>✔ Career Guidance</li>
+                <li>✔ Portfolio Reviews</li>
+            </ul>
+            <p>Click on the button below and get enrolled in a project to gain the intership certificate with the project documentation with the zip file code .</p>
+            
+            <a href="{% url 'Project' %}" class="btn btn-primary mt-2">Join Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about" class="bg-light py-5">
+    <div class="container text-center wow fadeInUp">
+        <h2 class="section-title">About Virtual Lab</h2>
+        <p class="mx-auto" style="max-width: 700px;">Virtual Lab is a platform built to bridge the gap between theory and practice. Our mission is to empower students and professionals with the tools, guidance, and opportunities they need to excel in the tech industry.</p>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+    <div class="container text-center wow fadeInUp">
+        <h2 class="section-title">Get in Touch</h2>
+        <p>Email: logiccraft750@gmail.com | Phone: 8848321128</p>
+        <a href="mailto:logiccraft750@gmail.com" class="btn btn-primary">Send Email</a>
+    </div>
+</section>
+<!-- Social Media Icons -->
+<div class="social-icons text-center my-4">
+    <a href="https://wa.me/918848321128?text=Hello%20from%20{{ name }}!" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com/YOUR_FACEBOOK_USERNAME" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com/YOUR_TWITTER_USERNAME" target="_blank" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
+    <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+</div>
+
+
+<!-- Footer -->
+<footer class="footer text-center py-3">
+    <div class="container">
+        <p>&copy; LogicCraft, All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'lib/wow/wow.min.js' %}"></script>
+
+
+<script>
+window.addEventListener("load", function () {
+    const spinner = document.getElementById("spinner");
+    if (spinner) {
+        spinner.classList.remove("show");  // removes bootstrap show
+    }
+});
+
+new WOW().init();
+
+// Show More Animation
+const moreTech = document.getElementById("moreTech");
+moreTech.style.display = "none";
+document.getElementById("showMoreBtn").addEventListener("click", function () {
+    if (moreTech.style.display === "none") {
+        moreTech.style.display = "flex";
+        moreTech.classList.add("animate__animated", "animate__fadeIn");
+        this.textContent = "Show Less";
+    } else {
+        moreTech.style.display = "none";
+        this.textContent = "Show More";
+    }
+});
+</script>
+</body>
+</html>

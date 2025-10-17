@@ -1,0 +1,551 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Virtual Lab</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+  <!-- Favicon -->
+  <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+   
+    <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Libraries -->
+  <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet" />
+  <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet" />
+
+  <!-- Bootstrap -->
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+  <!-- Your global site CSS (keep your existing file) -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+
+  <!-- SweetAlert2 (for nice popups) -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+  /* Base Card */
+  .tech-card {
+    border-radius: 18px;
+    background: rgba(189, 224, 254, 0.8);
+    backdrop-filter: blur(8px);
+    transition: transform 0.25s, box-shadow 0.25s;
+    padding: 18px;
+    text-align: left;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .tech-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Downloaded state */
+  .downloaded {
+    background: rgba(144, 238, 144, 0.55) !important;
+  }
+
+  .tech-card h5 {
+    margin-bottom: .35rem;
+    font-size: 1.1rem;
+    word-wrap: break-word;
+  }
+
+  .tech-card .meta {
+    font-size: .9rem;
+    color: #6c757d;
+    margin-bottom: .75rem;
+    word-wrap: break-word;
+  }
+
+  /* Buttons */
+  .btn-group-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    justify-content: flex-start;
+  }
+
+  .btn-group-wrap .btn {
+    flex: 1 1 auto;
+    min-width: 120px;
+    max-width: 100%;
+  }
+
+  /* Section Title + Hero */
+  .hero-header {
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+    text-align: center;
+  }
+  .section-title {
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+
+  /* Responsive Tweaks */
+  @media (max-width: 992px) {
+    .tech-card {
+      padding: 14px;
+    }
+    .tech-card h5 {
+      font-size: 1rem;
+    }
+    .section-title {
+      font-size: 1.3rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .btn-group-wrap {
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .btn-group-wrap .btn {
+      width: 100%;
+    }
+    .tech-card {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tech-card {
+      padding: 12px;
+      border-radius: 14px;
+    }
+    .tech-card h5 {
+      font-size: .95rem;
+    }
+    .tech-card .meta {
+      font-size: .8rem;
+    }
+    .section-title {
+      font-size: 1.1rem;
+    }
+  }
+      .imag{
+  height: auto;
+  width: 40px;
+  margin-left: 200px;
+  margin-top: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px); /* move up */
+  }
+  100% {
+    transform: translateY(0px); /* move back */
+  }
+}
+.loader {
+  display: flex;
+  gap: 10px;
+}
+
+.loader span {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+.profile{
+            width: 30px;
+            height: auto;
+            margin-left: 00px;
+        }
+</style>
+
+</head>
+
+<body>
+ <!-- Spinner -->
+<div id="spinner" 
+     class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center bg-white z-50">
+  <div class="loader">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <h2 class="m-0 fw-bold">LogicCraft</h2>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <img src="{{ profile_picture_url }}" alt="Profile" class="rounded-circle" width="40" height="40">
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+            <div class="navbar-nav ms-auto">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'Project' %}" class="nav-link">Project</a>
+                <a href="{% url 'task' %}" class="nav-link">Tasks</a>
+                <a href="{% url 'certificates' %}" class="nav-link">Certificates</a>
+                <a href="{% url 'curriculum' %}" class="nav-link active">Curriculum</a>
+                <a href="{% url 'resetpass' %}" class="nav-link">Reset Password</a>
+                <a href="{% url 'logout' %}" class="btn btn-primary ms-3">Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+  <!-- Hero -->
+  <div class="container-fluid pt-5 bg-primary hero-header mb-5">
+    <div class="container pt-5">
+      <div class="row g-5 pt-5 align-items-center">
+        
+        <!-- Left side: Heading -->
+        <div class="col-lg-5 text-start">
+          <h1 class="display-5 text-white mb-2 animated fadeInLeft">Projects</h1>
+          <p class="text-white-50 mb-0">Manage the projects that you are enrolled in and , Get enrolled in new projects </p>
+        </div>
+
+        <!-- <div class="col-lg-6 text-center imag">
+          <img src="{% static 'img/5 (2).png' %}" 
+               alt="Project Illustration" 
+               class="img-fluid animated fadeInRight"/>
+        </div> -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <section id="projects" class="py-5" style="background: linear-gradient(135deg,#fdfbfb,#ebedee);">
+    <div class="container">
+
+      <!-- Current Projects -->
+      <h2 class="text-center my-5 text-warning section-title">Current Projects</h2>
+      <div class="row g-4" id="currentProjects">
+        <div class="col-md-4">
+          <div class="tech-card" data-project-id="java-inventory">
+            <h5 class="fw-bold text-primary">Java Inventory System</h5>
+            <div class="meta">Ongoing: Java Swing + MySQL</div>
+
+            <div class="btn-group-wrap">
+              <a href="{% url 'task' %}" class="btn btn-info btn-sm">See Progress</a>
+              <button class="btn btn-outline-primary btn-sm update-code">Update Code</button>
+              <button class="btn btn-primary btn-sm download-code">Updated Code</button>
+              <button class="btn btn-outline-secondary btn-sm update-docs">Update Docs</button>
+              <button class="btn btn-secondary btn-sm download-docs">Updated Docs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Projects -->
+      <h2 class="text-center my-5 text-success section-title">Available Projects</h2>
+      <div class="row g-4" id="availableProjects">
+        <div class="col-md-4">
+          <div class="tech-card bg-white" data-project-id="php-ecommerce">
+            <h5 class="fw-bold text-primary">PHP E-Commerce</h5>
+            <div class="meta">Online shop with PHP & MySQL.</div>
+            <div class="btn-group-wrap">
+              <button class="btn btn-success btn-sm enroll-btn">Enroll</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="tech-card bg-white" data-project-id="csharp-library">
+            <h5 class="fw-bold text-primary">C# Library System</h5>
+            <div class="meta">Desktop app for library management.</div>
+            <div class="btn-group-wrap">
+              <button class="btn btn-success btn-sm enroll-btn">Enroll</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="tech-card bg-white" data-project-id="csharp-library">
+            <h5 class="fw-bold text-primary">Python  Events System</h5>
+            <div class="meta">Desktop app for Events management.</div>
+            <div class="btn-group-wrap">
+              <button class="btn btn-success btn-sm enroll-btn">Enroll</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="tech-card bg-white" data-project-id="react-portfolio">
+            <h5 class="fw-bold text-primary">React Portfolio</h5>
+            <div class="meta">Personal portfolio with React.</div>
+            <div class="btn-group-wrap">
+              <button class="btn btn-success btn-sm enroll-btn">Enroll</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5">
+    <div class="container text-center wow fadeInUp">
+      <h2 class="section-title">Get in Touch</h2>
+      <p>Email: logiccraft750@gmail.com | Phone: 8848321128</p>
+      <a href="mailto:logiccraft750@gmail.com" class="btn btn-primary">Send Email</a>
+    </div>
+  </section>
+<!-- Social Media Icons -->
+<div class="social-icons text-center my-4">
+    <a href="https://wa.me/918848321128?text=Hello%20from%20{{ name }}!" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com/YOUR_FACEBOOK_USERNAME" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com/YOUR_TWITTER_USERNAME" target="_blank" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
+    <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+</div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-3 bg-light shadow-sm">
+    <div class="container">
+      <p>&copy; LogicCraft, All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+<script>
+  // Hide spinner
+  window.addEventListener("load", () => {
+    document.getElementById("spinner").classList.remove("show");
+  });
+
+  // Persistent store in localStorage
+  const projectStore = JSON.parse(localStorage.getItem("projectStore")) || {};
+  let enrolledProjects = JSON.parse(localStorage.getItem("enrolledProjects")) || [];
+
+  function saveState() {
+    localStorage.setItem("projectStore", JSON.stringify(projectStore));
+    localStorage.setItem("enrolledProjects", JSON.stringify(enrolledProjects));
+  }
+
+  // Toast config (SweetAlert2)
+  const Toast = Swal.mixin({
+    toast: true,
+    position: "top-end",
+    showConfirmButton: false,
+    timer: 2000,
+    timerProgressBar: true
+  });
+
+  // Helper: pick a file and resolve with File object
+  function pickFile(accept = "") {
+    return new Promise((resolve) => {
+      const input = document.createElement("input");
+      input.type = "file";
+      if (accept) input.accept = accept;
+      input.onchange = () => resolve(input.files[0] || null);
+      input.click();
+    });
+  }
+
+  // Upload / Update handlers (Current Projects only)
+  async function handleUpdateCode(cardEl) {
+    const pid = cardEl.dataset.projectId;
+    const file = await pickFile(".zip,.rar,.7z,.tar,.gz,.bz2,.xz,*/*");
+    if (!file) {
+      Toast.fire({ icon: "info", title: "Upload cancelled" });
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    projectStore[pid] = projectStore[pid] || {};
+    projectStore[pid].code = { url, name: file.name };
+    saveState();
+    showButtons(cardEl, pid);
+    Toast.fire({ icon: "success", title: "Code updated" });
+  }
+
+  async function handleUpdateDocs(cardEl) {
+    const pid = cardEl.dataset.projectId;
+    const file = await pickFile(".pdf,.doc,.docx,.md,.txt,*/*");
+    if (!file) {
+      Toast.fire({ icon: "info", title: "Upload cancelled" });
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    projectStore[pid] = projectStore[pid] || {};
+    projectStore[pid].docs = { url, name: file.name };
+    saveState();
+    showButtons(cardEl, pid);
+    Toast.fire({ icon: "success", title: "Documentation updated" });
+  }
+
+  // Download confirmation + action
+  async function confirmAndDownload(type, cardEl) {
+    const pid = cardEl.dataset.projectId;
+    const data = projectStore[pid] && projectStore[pid][type];
+
+    if (!data) {
+      Toast.fire({ icon: "error", title: `No updated ${type} found.` });
+      return;
+    }
+
+    const result = await Swal.fire({
+      title: `Download ${type === "code" ? "Code" : "Docs"}?`,
+      text: "Do you want to download this file?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, download it",
+      cancelButtonText: "Cancel"
+    });
+
+    if (result.isConfirmed) {
+      const a = document.createElement("a");
+      a.href = data.url;
+      a.download = data.name || `project-${type}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      cardEl.classList.add("downloaded");
+      Toast.fire({ icon: "success", title: `${type === "code" ? "Code" : "Docs"} downloaded` });
+    }
+  }
+
+  // Enroll (manual action, with error check)
+  function handleEnroll(cardEl) {
+    const pid = cardEl.dataset.projectId;
+    if (enrolledProjects.includes(pid)) {
+      Swal.fire({
+        icon: "error",
+        title: "Already Enrolled",
+        text: "You are already enrolled in this project!"
+      });
+      return;
+    }
+
+    moveToCurrent(pid, cardEl);
+    enrolledProjects.push(pid);
+    saveState();
+    Toast.fire({ icon: "success", title: "Enrolled successfully" });
+  }
+
+  // Silent restore (called on reload)
+  function restoreEnroll(pid) {
+    const availableCard = document.querySelector(`#availableProjects .tech-card[data-project-id="${pid}"]`);
+    if (!availableCard) return;
+    moveToCurrent(pid, availableCard);
+  }
+
+  // Move a project card from Available → Current
+  function moveToCurrent(pid, sourceCard) {
+    const title = sourceCard.querySelector("h5")?.textContent.trim() || "New Project";
+    const meta = sourceCard.querySelector(".meta")?.textContent.trim() || "";
+
+    const currentRow = document.getElementById("currentProjects");
+    const col = document.createElement("div");
+    col.className = "col-md-4";
+    col.innerHTML = `
+      <div class="tech-card" data-project-id="${pid}">
+        <h5 class="fw-bold text-primary">${title}</h5>
+        <div class="meta">${meta}</div>
+        <div class="btn-group-wrap">
+          <a href="{% url 'task' %}" class="btn btn-info btn-sm">See Progress</a>
+          <button class="btn btn-outline-primary btn-sm update-code">Update Code</button>
+          <button class="btn btn-outline-secondary btn-sm update-docs">Update Docs</button>
+        </div>
+      </div>
+    `;
+    currentRow.appendChild(col);
+
+    // remove from Available
+    const toRemove = sourceCard.closest(".col-md-4");
+    if (toRemove) toRemove.remove();
+  }
+
+  // Show download buttons only if uploaded
+  function showButtons(cardEl, pid) {
+    const btnWrap = cardEl.querySelector(".btn-group-wrap");
+    if (!btnWrap) return;
+    btnWrap.querySelectorAll(".download-code,.download-docs").forEach(b => b.remove());
+
+    if (projectStore[pid]?.code) {
+      btnWrap.insertAdjacentHTML("beforeend", `<button class="btn btn-primary btn-sm download-code">Download Code</button>`);
+    }
+    if (projectStore[pid]?.docs) {
+      btnWrap.insertAdjacentHTML("beforeend", `<button class="btn btn-secondary btn-sm download-docs">Download Docs</button>`);
+    }
+  }
+
+  // Restore state on page load
+  window.addEventListener("load", () => {
+    // restore enrolled projects
+    enrolledProjects.forEach(pid => {
+      restoreEnroll(pid);
+    });
+
+    // restore uploads
+    document.querySelectorAll("#currentProjects .tech-card").forEach(card => {
+      const pid = card.dataset.projectId;
+      showButtons(card, pid);
+    });
+  });
+
+  // Event delegation
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".tech-card");
+    if (!card) return;
+
+    if (e.target.classList.contains("update-code")) {
+      handleUpdateCode(card);
+    } else if (e.target.classList.contains("update-docs")) {
+      handleUpdateDocs(card);
+    } else if (e.target.classList.contains("download-code")) {
+      confirmAndDownload("code", card);
+    } else if (e.target.classList.contains("download-docs")) {
+      confirmAndDownload("docs", card);
+    } else if (e.target.classList.contains("enroll-btn")) {
+      handleEnroll(card);
+    }
+  });
+</script>
+
+    <!-- // NOTE: When you hook this to Django:
+    // - Replace handleUpdateCode/Docs to POST to your upload endpoint (FormData).
+    // - Replace handleDownloadCode/Docs to window.location = "/download/<id>/" or fetch the file.
+    // - Remove URL.createObjectURL usage once backend piping is in place. -->
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Internship Program - LogicCraft</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+  <!-- Favicon -->
+  <link href="{% static 'img/favicon.ico' %}" rel="icon" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Ubuntu:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Libraries -->
+  <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet" />
+  <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet" />
+
+  <!-- Bootstrap -->
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+  <!-- CSS Styling -->
+<style>
+  .glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .loader {
+  display: flex;
+  gap: 10px;
+}
+
+.loader span {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+  .glassy {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glassy:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+  }
+  .text-gradient {
+    background: linear-gradient(45deg, #00bcd4, #3f51b5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .animated-btn {
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-weight: 600;
+    background: linear-gradient(45deg, #3f51b5, #00bcd4);
+    color: #fff;
+    border: none;
+    transition: all 0.4s ease-in-out;
+  }
+  .animated-btn:hover {
+    background: linear-gradient(45deg, #00bcd4, #3f51b5);
+    box-shadow: 0 0 20px rgba(0,188,212,0.8), 0 0 40px rgba(63,81,181,0.6);
+    transform: scale(1.08);
+  }
+</style>
+
+</head>
+
+<body>
+<!-- Spinner -->
+<div id="spinner" 
+     class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center bg-white z-50">
+  <div class="loader">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+
+ <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <h2 class="m-0 fw-bold">LogicCraft</h2>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <img src="{{ profile_picture_url }}" alt="Profile" class="rounded-circle" width="40" height="40">
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+            <div class="navbar-nav ms-auto">
+                <a href="{% url 'index' %}" class="nav-link">Index</a>
+                <a href="{% url 'login' %}" class="nav-link">Login</a>
+            </div>
+        </div>
+    </div>
+</nav>
+{% load static %}
+
+<section id="internships" class="py-5">
+  <div class="container text-center">
+    <!-- Hero Title -->
+    <h2 class="section-title mb-4 wow fadeInDown">🚀 Internship with Certificate</h2>
+    <p class="lead text-muted mb-5 wow fadeInUp">
+      Join <strong>LogicCraft Internships</strong> to work on real-world projects, gain experience, 
+      and earn a certificate + career recommendations!
+    </p>
+
+    <!-- Glassy Card Wrapper -->
+    <div class="glass-card p-5 mx-auto wow zoomIn" style="max-width: 900px;">
+      
+      <!-- Typewriter Effect -->
+      <h4 id="typewriter" class="mb-4 text-white"></h4>
+
+      <!-- Features as Cards -->
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="feature-card glassy h-100 p-4">
+            <i class="fas fa-project-diagram fa-2x text-primary mb-3"></i>
+            <h5>Live Project Work</h5>
+            <p>Contribute to real projects and apply your skills hands-on.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="feature-card glassy h-100 p-4">
+            <i class="fas fa-user-tie fa-2x text-success mb-3"></i>
+            <h5>1-on-1 Mentorship</h5>
+            <p>Get guided personally by experts throughout your journey.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="feature-card glassy h-100 p-4">
+            <i class="fas fa-compass fa-2x text-warning mb-3"></i>
+            <h5>Career Guidance</h5>
+            <p>Receive career roadmaps and industry insights from professionals.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="feature-card glassy h-100 p-4">
+            <i class="fas fa-laptop-code fa-2x text-danger mb-3"></i>
+            <h5>Portfolio Reviews</h5>
+            <p>Build and refine your portfolio for interviews & companies.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Paragraph -->
+      <p class="extra-text mt-5">
+        ✅ By enrolling in a project and completing the daily tasks, 
+        you can earn an <strong>Internship Certificate</strong> from LogicCraft, 
+        along with <strong>recommendation letters</strong> to companies if needed.
+      </p>
+
+      <!-- Buttons -->
+      <div class="mt-4">
+        <a href="{% url 'projects_all' %}" class="btn glass-btn animated-btn me-3">View Projects</a>
+        <a href="{% url 'register' %}" class="btn glass-btn animated-btn">Register Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Contact -->
+  <section id="contact" class="py-5">
+    <div class="container text-center wow fadeInUp">
+      <h2 class="section-title">Get in Touch</h2>
+      <p>Email: logiccraft750@gmail.com | Phone: 8848321128</p>
+      <a href="mailto:logiccraft750@gmail.com" class="btn btn-primary">Send Email</a>
+    </div>
+  </section>
+<!-- Social Media Icons -->
+<div class="social-icons text-center my-4">
+    <a href="https://wa.me/918848321128?text=Hello%20from%{{ name }}!" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com/YOUR_FACEBOOK_USERNAME" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com/YOUR_TWITTER_USERNAME" target="_blank" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
+    <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+</div>
+  </div>
+
+
+  <!-- Footer -->
+  <footer class="footer text-center py-3 bg-light shadow-sm">
+    <div class="container">
+      <p>&copy; LogicCraft, All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'lib/wow/wow.min.js' %}"></script>
+  <script>
+    window.addEventListener("load", () => {
+      document.getElementById("spinner").classList.remove("show");
+    });
+    <!-- Typewriter Script -->
+  const text = "🌟 Work • Learn • Build • Earn Certificate 🌟";
+  let i = 0;
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("typewriter").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 80);
+    }
+  }
+  window.onload = typeWriter;
+</script>
+
+</body>
+</html>

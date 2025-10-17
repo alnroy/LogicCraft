@@ -1,0 +1,385 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Virtual Lab - LogicCraft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Favicon -->
+  <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries -->
+  <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+      <style>
+    .student-menu {
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .imag{
+        height: auto;
+        margin-top: 20px;
+        animation: float 4s ease-in-out infinite;
+        }
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px); /* move up */
+  }
+  100% {
+    transform: translateY(0px); /* move back */
+  }
+}
+.loader {
+  display: flex;
+  gap: 10px;
+}
+
+.loader span {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+.profile
+{
+    width: 30px;
+    height: auto;
+    margin-left: 00px;
+}
+
+/* Buttons */
+.glass-btn {
+  position: relative;
+  padding: 12px 24px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 25px;
+  color: white;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  font-weight: bold;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: revealBtn 1s ease forwards;
+}
+#project { animation-delay: 2.5s; }
+#Register { animation-delay: 3s; }
+
+.glass-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #006eff, #592ce1);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s ease;
+  z-index: -1;
+  border-radius: 25px;
+}
+.glass-btn:hover::before {
+  transform: scaleX(1);
+}
+.glass-btn:hover {
+  color: #fff;
+  border-color: transparent;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes revealBtn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+  </style>
+</head>
+<body>
+<!-- Spinner -->
+<div id="spinner" 
+     class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center bg-white z-50">
+  <div class="loader">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <h2 class="m-0 fw-bold">LogicCraft</h2>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+           <img src="{{ profile_picture_url }}" alt="Profile" class="rounded-circle" width="40" height="40">
+
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+            <div class="navbar-nav ms-auto">
+                <a href="{% url 'index' %}" class="nav-link">Home</a>                
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- 🔍 Search Bar -->
+<form method="get" class="text-center mb-4">
+  <input type="text" name="search" placeholder="Enter Student Gmail"
+         value="{{ request.GET.search }}" class="form-control w-50 mx-auto">
+  <button type="submit" class="btn btn-primary mt-2">Search</button>
+</form>
+<section id="students" class="my-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+
+      {% for student in students %}
+      <div class="col-md-6">
+        <div class="card shadow-lg p-3 h-100 text-center">
+
+          <!-- Profile -->
+          {% if student.profile_pic %}
+            <img src="{{ student.profile_pic.url }}" class="rounded-circle mx-auto" width="120" height="120">
+          {% else %}
+            <img src="{% static 'img/default-user.png' %}" class="rounded-circle mx-auto" width="120" height="120">
+          {% endif %}
+
+          <h5 class="mt-3">{{ student.studentname }}</h5>
+          <p><strong>College:</strong> {{ student.college_name }}</p>
+
+          <!-- Certificates -->
+          <h3 class="mt-3">Certificates</h3>
+          <ul class="list-unstyled">
+            {% for cert in student.certificates.all %}
+            <li>
+              {{ cert.name }} - <strong>{{ cert.status }}</strong>
+              {% if cert.certificate_file %}
+                <button class="btn btn-sm btn-success mt-1" onclick="toggleDetails('cert-{{ cert.id }}')">View Certificate</button>
+                <div id="cert-{{ cert.id }}" style="display:none;" class="mt-2">
+                  <a href="{{ cert.certificate_file.url }}" target="_blank" class="btn btn-outline-info btn-sm">Open</a>
+                </div>
+              {% endif %}
+            </li>
+            {% empty %}
+            <li>No certificates completed</li>
+            {% endfor %}
+          </ul>
+
+          <!-- Projects -->
+          <!-- Projects -->
+          <h3 class="mt-3">Projects</h3>
+          {% if student.completed_projects %}
+            <ul class="list-unstyled">
+              {% for proj_completion in student.completed_projects %}
+                <li>
+                  {{ proj_completion.Project.title }}
+                  {% if proj_completion.Doc_file %}
+                    <button class="btn btn-sm btn-primary mt-1" onclick="toggleDetails('proj-{{ proj_completion.id }}')">View Documentation</button>
+                    <div id="proj-{{ proj_completion.id }}" style="display:none;" class="mt-2">
+                      <a href="{{ proj_completion.Doc_file.url }}" target="_blank" class="btn btn-outline-info btn-sm">Open</a>
+                    </div>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No completed projects</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="bg-light py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-4 wow fadeInUp">
+            Academic Projects with Internships
+        </h2>
+
+        <!-- First row of cards -->
+        <div class="row g-3 mt-2" >
+            <div class="col-md-4 col-sm-6">
+                <a href="{% url 'projects_view' 'Python' %}"><div class="tech-card">
+                  <i class="fab fa-python"></i> Python (Django & Flask)
+                </div></a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'Flutter' %}"><div class="tech-card">
+                   <i class="fab fa-android"></i> Flutter
+                </div></a> 
+            </div>
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'Java' %}"><div class="tech-card">
+                  <i class="fab fa-java"></i> Java
+                </div></a> 
+            </div>
+        </div>
+
+        <!-- More cards (hidden by default) -->
+        <div id="moreTech" class="row g-3 mt-2">
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'PHP' %}"><div class="tech-card">
+                   <i class="fab fa-php"></i> PHP
+                </div></a> 
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="{% url 'projects_view' 'C' %}"><div class="tech-card">
+                   <i class="fas fa-code"></i> C
+                </div></a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="{% url 'projects_view' 'CPP' %}"><div class="tech-card">
+                   <i class="fas fa-code"></i> C++
+                </div></a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+               <a href="{% url 'projects_view' 'C#' %}"> <div class="tech-card">
+                   <i class="fas fa-code"></i> C#
+                </div></a>
+            </div>
+        </div>
+
+        <!-- Button -->
+        <div class="text-center mt-3">
+            <button class="btn btn-outline-primary" id="showMoreBtn">Show More</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- 🏢 Internship Section -->
+<section id="internship" class="my-5 text-center">
+  <div class="container">
+    <h2 class="section-title mb-3">Internship Program</h2>
+    <p class="lead">
+      Internship program is a <strong>certified program</strong> produced by the LogicCraft team.
+      Students gain <strong>real-world training</strong> from experienced professionals and 
+      work on <strong>industry projects</strong> as a team. This program bridges the gap 
+      between being a student and becoming a professional.
+    </p>
+    <p>
+      Enroll now to gain industrial experience and grow your IT career.
+    </p>
+    <div class="mt-3">
+      <a href="{% url 'projects_all' %}"><button class="glass-btn" id="project">View Projects</button></a>
+      <a href="{% url 'register' %}"><button class="glass-btn" id="Register">Register Now</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+    <div class="container text-center wow fadeInUp">
+        <h2 class="section-title">Get in Touch</h2>
+        <p>Email: logiccraft750@gmail.com | Phone: 8848321128</p>
+        <a href="mailto:logiccraft750@gmail.com" class="btn btn-primary">Send Email</a>
+    </div>
+</section>
+<!-- Social Media Icons -->
+<div class="social-icons text-center my-4">
+    <a href="https://wa.me/918848321128?text=Hello%20from%20{{ name }}!" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com/YOUR_FACEBOOK_USERNAME" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com/YOUR_TWITTER_USERNAME" target="_blank" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
+    <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+</div>
+
+
+<!-- Footer -->
+<footer class="footer text-center py-3">
+    <div class="container">
+        <p>&copy; LogicCraft, All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'lib/wow/wow.min.js' %}"></script>
+
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'lib/wow/wow.min.js' %}"></script>
+<script>
+  window.addEventListener("load", function () {
+    const spinner = document.getElementById("spinner");
+    if (spinner) spinner.classList.remove("show");
+  });
+  new WOW().init();
+
+  function toggleMenu(id) {
+    const menu = document.getElementById("menu-" + id);
+    menu.style.display = menu.style.display === "none" ? "block" : "none";
+  }
+
+
+new WOW().init();
+
+// Show More Animation
+const moreTech = document.getElementById("moreTech");
+moreTech.style.display = "none";
+document.getElementById("showMoreBtn").addEventListener("click", function () {
+    if (moreTech.style.display === "none") {
+        moreTech.style.display = "flex";
+        moreTech.classList.add("animate__animated", "animate__fadeIn");
+        this.textContent = "Show Less";
+    } else {
+        moreTech.style.display = "none";
+        this.textContent = "Show More";
+    }
+});
+
+function toggleCertificate(studentId, certId) {
+  const el = document.getElementById(`cert-${studentId}-${certId}`);
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+
+function toggleProject(studentId, projId) {
+  const el = document.getElementById(`proj-${studentId}-${projId}`);
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+
+function toggleDetails(id) {
+  var el = document.getElementById(id);
+  el.style.display = (el.style.display === "none") ? "block" : "none";
+}
+</script>
+</body>
+</html>

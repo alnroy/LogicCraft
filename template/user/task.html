@@ -1,0 +1,361 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Virtual Lab</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <style>
+    .task-card {
+      border-radius: 15px;
+      background: #f8f9fa;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+      animation: slideIn 0.6s ease;
+    }
+    .task-card:hover {
+      transform: translateY(-5px);
+    }
+    .task-actions {
+      display: none;
+      margin-top: 15px;
+    }
+    .task-card.active .task-actions {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  .imag{
+  height: auto;
+  width: 100%;
+  margin-top: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px); /* move up */
+  }
+  100% {
+    transform: translateY(0px); /* move back */
+  }
+}
+.loader {
+  display: flex;
+  gap: 10px;
+}
+
+.loader span {
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+}
+.profile{
+            width: 30px;
+            height: auto;
+            margin-left: 00px;
+        }
+  </style>
+</head>
+
+<body>
+<!-- Spinner -->
+<div id="spinner" 
+     class="show position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center bg-white z-50">
+  <div class="loader">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+
+  <!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <h2 class="m-0 fw-bold">LogicCraft</h2>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <img src="{{ profile_picture_url }}" alt="Profile" class="rounded-circle" width="40" height="40">
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarCollapse">
+            <div class="navbar-nav ms-auto">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                <a href="{% url 'Project' %}" class="nav-link">Project</a>
+                <a href="{% url 'task' %}" class="nav-link">Tasks</a>
+                <a href="{% url 'certificates' %}" class="nav-link">Certificates</a>
+                <a href="{% url 'curriculum' %}" class="nav-link active">Curriculum</a>
+                <a href="{% url 'resetpass' %}" class="nav-link">Reset Password</a>
+                <a href="{% url 'logout' %}" class="btn btn-primary ms-3">Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+  <!-- Hero -->
+  <div class="container-fluid pt-5 bg-primary hero-header mb-5">
+    <div class="container pt-5">
+      <div class="row g-5 pt-5">
+        <div class="col-lg-6 text-white">
+          <h1 class="display-4">Your Tasks</h1>
+          
+        </div>
+        <div class="col-lg-6 text-end">
+          <img class="img-fluid imag" src="{% static 'img\2 (3).png' %}" alt="Tasks">
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Task Cards -->
+<div class="container my-5">
+  <p style="color: white;">Click "View Task" to see details and submit</p>
+  <div class="row g-4">
+    
+  <!-- Common Tasks Section -->
+  <h3 class="text-white">Basic Tasks</h3>
+<div class="row g-4">
+  {% for i in basic_tasks %}
+    <div class="col-md-4">
+      <div class="task-card" data-task-id="{{ i.id }}">
+        <h5 class="fw-bold text-primary">Task {{ i.TaskNumber }}</h5>
+        <p class="text-muted mb-1">
+          {% if i.complete %} ✅ Already Submitted {% else %} ⏳ Not Submitted {% endif %}
+        </p>
+        <p class="mb-2">Marks: {% if i.totalmark %} {{ i.totalmark }} {% else %} Not Provided {% endif %}</p>
+        <button class="btn btn-outline-primary btn-sm view-task">View Task</button>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-white">No basic tasks assigned.</p>
+  {% endfor %}
+</div>
+
+<div class="container my-5">
+<h3 class="text-white mt-5">Project Tasks</h3>
+<div class="row g-4">
+  {% for i in project_tasks %}
+    <!-- task card here -->
+  {% empty %}
+    <p class="text-white">No project tasks assigned.</p>
+  {% endfor %}
+</div>
+
+</div>
+
+<br><br><br><br>
+    <div class="notification-box">
+    <p>
+    ✅ Complete all the tasks to get certified and complete the Internship process.<br>
+    📦 Once the tasks are completed the certificate will be provided with the zip file code of the project and the Documentation.
+    </p>
+    </div>
+
+  </div>
+
+
+  <!-- Contact -->
+  <section id="contact" class="py-5">
+    <div class="container text-center wow fadeInUp">
+      <h2 class="section-title">Get in Touch</h2>
+      <p>Email: logiccraft750@gmail.com | Phone: 8848321128</p>
+      <a href="mailto:logiccraft750@gmail.com" class="btn btn-primary">Send Email</a>
+    </div>
+  </section>
+<!-- Social Media Icons -->
+<div class="social-icons text-center my-4">
+    <a href="https://wa.me/918848321128?text=Hello%20from%20{{ name }}!" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com/YOUR_FACEBOOK_USERNAME" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com/YOUR_INSTAGRAM_USERNAME" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://twitter.com/YOUR_TWITTER_USERNAME" target="_blank" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="social-icon github"><i class="fab fa-github"></i></a>
+    <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+</div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-3 bg-light shadow-sm">
+    <div class="container">
+      <p>&copy; LogicCraft, All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Hide Spinner -->
+  <script>
+
+  // Event delegation for "View Task" button
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("view-task")) {
+      const taskId = e.target.closest(".task-card").dataset.taskId;
+      // redirect to Django view
+      window.location.href = `/taskOne/${taskId}/`;
+    }
+  });
+window.addEventListener("load", function () {
+    const spinner = document.getElementById("spinner");
+    if (spinner) {
+        spinner.classList.remove("show");  // removes bootstrap show
+    }
+});
+  // Hide notification after 5 sec
+  window.addEventListener("load", function () {
+    setTimeout(() => {
+      const box = document.querySelector(".notification-box");
+      if (box) {
+        box.style.opacity = "0";   // fade out
+        setTimeout(() => box.remove(), 1000); // remove after fade
+      }
+    }, 5000); // 5 seconds
+  });
+
+
+    const Toast = Swal.mixin({
+      toast: true,
+      position: "top-end",
+      showConfirmButton: false,
+      timer: 2000,
+      timerProgressBar: true
+    });
+
+    // Expand/Collapse actions
+    document.addEventListener("click", (e) => {
+      const card = e.target.closest(".task-card");
+      if (card && !e.target.classList.contains("upload-task") && !e.target.classList.contains("download-task")) {
+        card.classList.toggle("active");
+      }
+    });
+// Upload handler (persistent)
+async function handleUpload(taskId) {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".zip,.rar,.7z,.tar,.gz,.py,.java,.c,.cpp";
+  input.onchange = async () => {
+    if (input.files.length > 0) {
+      const formData = new FormData();
+      formData.append("file", input.files[0]);
+
+      const response = await fetch(`/upload-task/${taskId}/`, {
+        method: "POST",
+        body: formData,
+        headers: {
+          "X-CSRFToken": getCookie("csrftoken")  // required for Django
+        }
+      });
+
+      if (response.ok) {
+        Toast.fire({ icon: "success", title: "Task uploaded successfully!" });
+      } else {
+        Toast.fire({ icon: "error", title: "Upload failed" });
+      }
+    } else {
+      Toast.fire({ icon: "info", title: "Upload cancelled" });
+    }
+  };
+  input.click();
+}
+
+// Download handler (persistent)
+async function handleDownload(taskId) {
+  const response = await fetch(`/download-task/${taskId}/`);
+  if (!response.ok) {
+    Toast.fire({ icon: "error", title: "No file found" });
+    return;
+  }
+
+  const blob = await response.blob();
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Task-${taskId}-details.pdf`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  Toast.fire({ icon: "success", title: "Task details downloaded!" });
+}
+
+// Helper: Get CSRF token
+function getCookie(name) {
+  let cookieValue = null;
+  if (document.cookie && document.cookie !== "") {
+    const cookies = document.cookie.split(";");
+    for (let i = 0; i < cookies.length; i++) {
+      const cookie = cookies[i].trim();
+      if (cookie.substring(0, name.length + 1) === (name + "=")) {
+        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+
+    // Event delegation
+    document.addEventListener("click", (e) => {
+      if (e.target.classList.contains("upload-task")) {
+        const taskId = e.target.closest(".task-card").dataset.taskId;
+        handleUpload(taskId);
+      }
+      if (e.target.classList.contains("download-task")) {
+        const taskId = e.target.closest(".task-card").dataset.taskId;
+        handleDownload(taskId);
+      }
+    });
+  </script>
+</body>
+</html>

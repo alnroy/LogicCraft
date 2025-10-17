@@ -1,0 +1,140 @@
+General
+body {
+  font-family: 'Poppins', sans-serif;
+
+  background-attachment: fixed;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.glass-nav {
+  background: rgba(30, 27, 75, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+
+/* Buttons */
+.btn-gradient {
+  background: linear-gradient(45deg, #6366f1, #a855f7);
+  border: none;
+  color: #fff;
+  transition: all 0.3s ease-in-out;
+}
+.btn-gradient:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* Sections */
+.bg-dark-light {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Service Cards */
+.service-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 15px;
+  padding: 20px;
+  transition: 0.3s;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+/* Glass Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+}
+
+/* Background Gradient */
+    body {
+      background-image:url(../img/background1.png) ;
+      background-blend-mode: lighten;
+      color: #fff;
+      font-family: 'Open Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Navbar Profile Dropdown */
+    .profile-icon {
+      font-size: 28px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .dropdown-menu {
+      border-radius: 12px;
+      background: #08abd4;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .dropdown-item {
+      color: #fff;
+    }
+    .dropdown-item:hover {
+      background: #4b0082;
+      color: #fff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+
+    /* Call to Action Buttons */
+    .btn-gradient {
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+      color: #fff;
+      transition: all 0.3s;
+    }
+    .btn-gradient:hover {
+      transform: scale(1.1);
+      background: linear-gradient(45deg, #2575fc, #6a11cb);
+    }
+
+    /* Cards Section */
+    .card {
+      background: rgba(20, 178, 240, 0.856);
+      border: none;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    .card img {
+      border-radius: 15px 15px 0 0;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 20px;
+    }
+    .card h5 {
+      color: #fff;
+    }
+    .card p {
+      color: #ddd;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
